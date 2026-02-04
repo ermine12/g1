@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danger Signs Check</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f4f6f8; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card { width: 100%; max-width: 600px; padding: 1.5rem; }
+        .form-check { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+<div class="card shadow">
+    <h3 class="mb-3 text-center">Danger Signs Check</h3>
+
+    <form method="POST">
+        <p>Select any symptoms you are experiencing:</p>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="bleeding" id="bleeding">
+            <label class="form-check-label" for="bleeding">Heavy Vaginal Bleeding</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="fever" id="fever">
+            <label class="form-check-label" for="fever">High Fever / Chills</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="abdominal" id="abdominal">
+            <label class="form-check-label" for="abdominal">Severe Abdominal Pain</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="headache" id="headache">
+            <label class="form-check-label" for="headache">Severe Headache / Blurred Vision</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="breathing" id="breathing">
+            <label class="form-check-label" for="breathing">Difficulty Breathing / Chest Pain</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="swelling" id="swelling">
+            <label class="form-check-label" for="swelling">Swelling of Face, Hands, or Legs</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="weakness" id="weakness">
+            <label class="form-check-label" for="weakness">Severe Weakness or Dizziness</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="breast" id="breast">
+            <label class="form-check-label" for="breast">Breast Problems</label>
+        </div>
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="signs" value="mental" id="mental">
+            <label class="form-check-label" for="mental">Mental / Emotional Signs</label>
+        </div>
+
+        <button type="submit" class="btn btn-danger mt-3 w-100">Check</button>
+    </form>
+
+    {% if warning %}
+        <div class="alert alert-warning mt-3" role="alert">
+            {{ warning }}
+        </div>
+    {% endif %}
+
+    <div class="mt-3 text-center">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
